@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WinClean.App/WinClean.App.csproj" />
+    <Project Path="src/WinClean.Core/WinClean.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WinClean.Core.Tests/WinClean.Core.Tests.csproj" />
+  </Folder>
+</Solution>
