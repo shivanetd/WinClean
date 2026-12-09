@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an idea for WinClean
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like WinClean to do?
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Project principles
+      options:
+        - label: This keeps WinClean offline, with no telemetry
+        - label: Any file-changing action would be opt-in and confirmed

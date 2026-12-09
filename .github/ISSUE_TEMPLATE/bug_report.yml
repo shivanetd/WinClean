@@ -1,0 +1,34 @@
+name: Bug report
+description: Something in WinClean doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Scan drive C:
+        2. Open folder ...
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: WinClean version
+      placeholder: e.g. 0.1.0 or commit hash
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11 24H2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or screenshot
+      description: Paste any error text or drag in a screenshot. Please blur personal folder names if needed.
