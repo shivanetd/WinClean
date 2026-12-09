@@ -112,8 +112,19 @@
         <ListView Grid.Row="2" x:Name="EntriesList" ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}"
                   Visibility="{Binding HasResults, Converter={StaticResource BoolToVisibility}}"
                   VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+            <!-- ListViewItem swallows clicks for selection, so double-click is handled on the row itself. -->
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                    <EventSetter Event="MouseDoubleClick" Handler="OnRowDoubleClick" />
+                    <Setter Property="Cursor" Value="Hand" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsFolder}" Value="False">
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ListView.ItemContainerStyle>
             <ListView.InputBindings>
-                <MouseBinding Gesture="LeftDoubleClick" Command="{Binding OpenCommand}" />
                 <KeyBinding Key="Enter" Command="{Binding OpenCommand}" />
                 <KeyBinding Key="Back" Command="{Binding UpCommand}" />
             </ListView.InputBindings>
@@ -129,10 +140,18 @@
                     <GridViewColumn Header="Name" Width="360">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate DataType="vm:EntryViewModel">
-                                <StackPanel Orientation="Horizontal">
+                                <DockPanel Width="330" LastChildFill="True">
+                                    <!-- One-click way into a folder. -->
+                                    <Button DockPanel.Dock="Right" Padding="6,2" Background="Transparent" BorderThickness="0"
+                                            ToolTip="Open this folder"
+                                            Visibility="{Binding IsFolder, Converter={StaticResource BoolToVisibility}}"
+                                            Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}">
+                                        <TextBlock Text="&#xE76C;" FontFamily="{StaticResource IconFont}" FontSize="12" />
+                                    </Button>
                                     <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                                </StackPanel>
+                                </DockPanel>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -177,7 +196,7 @@
             </StackPanel.Style>
             <TextBlock Text="&#xEDA2;" FontFamily="{StaticResource IconFont}" FontSize="48" HorizontalAlignment="Center" Opacity="0.6" />
             <TextBlock Text="See what's using your disk space" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,4" HorizontalAlignment="Center" />
-            <TextBlock Text="Scan a drive, then double-click any folder to drill in. Nothing is changed or deleted." Opacity="0.7" HorizontalAlignment="Center" />
+            <TextBlock Text="Scan a drive, then double-click a folder (or click its arrow) to drill in. Nothing is changed or deleted." Opacity="0.7" HorizontalAlignment="Center" />
         </StackPanel>
 
         <!-- Status bar -->
